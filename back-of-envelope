@@ -3318,7 +3318,11 @@ Time to understand scalability, latency aspects
 
           Nice article about Java threads limitation -> Go threads : https://rcoh.me/posts/why-you-can-have-a-million-go-routines-but-only-1000-java-threads/ 
 
-
+  - AI concepts as must know
+    1. Precision, Recall and Gradient Descent 
+        https://share.google/aimode/w2GzX1FVtwgqamD23
+    2. Eval architecture
+        https://share.google/aimode/oIQV6dnHxtduhgeXO 
 
 
 
