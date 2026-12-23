@@ -2592,10 +2592,28 @@ Time to understand scalability, latency aspects
                     - Quota fariness + premption + Gang scheduling + MIP scheduler ( fragementation, system overhead, instance types supported, workload overhead, WNO) over just built in binpacking scheduler 
                     - Details/Challenges 
                       https://share.google/aimode/9qTVxObXbWNxdIlQu 
-                      - Multi-Dimensional Binpacking & GPU Topology Fragmentation
-                      - Avoid starvation and Head-of-Line (HoL) Blocking Gang Scheduling time based reservations 
-                      - Avoid Premption storm with Gang-Safe, Topology-Aware Preemption 
-                      - Use MIP for defragmentation 
+                      1. Multi-Dimensional Binpacking & GPU Topology Fragmentation
+                        - use Dot-Product / L2-Norm Scoring: Score candidate nodes by measuring the alignment between the Pod's resource vector and the node's remaining capacity vector
+                        - use Fragmentation-Aware Scoring (FGD — Fragmentation Gradient Descent): Before placing a 1-GPU or 2-GPU pod onto an empty 8-GPU node, calculate how much that placement reduces the node's ability to host popular future workload shapes
+                      2. Avoid starvation and Head-of-Line (HoL) Blocking Gang Scheduling time based reservations 
+                        - Why it's hard: If a 128-GPU training job is at the head of the queue and only 100 GPUs are free, naively waiting blocks 50 smaller 2-GPU jobs behind it—tanking cluster utilization. Conversely, if you let 2-GPU jobs trickle in continuously, the 128-GPU job starves forever.
+                          How to solve it (Reservation + Backfilling):
+                          1. Virtual Reservation Window: When the 128-GPU gang reaches the front of the queue and cannot fit immediately, the scheduler calculates the expected completion time of currently running jobs and places a future reservation on the 128 GPUs at timestamp T_start.
+                          2. EASY Backfilling: Smaller jobs behind the 128-GPU gang are allowed to run now only if their maximum runtime (maxDuration) finishes before T_start (or fits within GPUs not reserved for the 128-GPU gang). This achieves near-100% GPU utilization while mathematically guaranteeing zero starvation for large gangs.
+                      3. Avoid Premption storm with Gang-Safe, Topology-Aware Preemption 
+                        - Why it's hard:
+                          1. Partial eviction is fatal: Killing 1 pod of a 16-pod distributed training job wastes the remaining 15 pods while failing to free enough contiguous nodes for the incoming job.
+                          2. Cascading thrashing: Job A preempts Job B; Job B re-queues and preempts Job C; Job C evicts something else.
+                        - How to solve it (Transactional Rollback Simulation):
+                          During a batch cycle, when high-priority Gang say G_input cannot fit:
+                          1. Candidate Victim Selection say G_victim: Identify lower-priority WorkloadGroups (or groups exceeding their queue's guaranteed quota) sorted by lowest priority, lowest sunk compute cost (youngest runtime), and graceful checkpoint support.
+                          2. In-Memory Simulation: Clone the node state graph. Simulate evicting an entire victim WorkloadGroup G_victim at a time until G_input's full minMembers and NVLink topology constraints can be satisfied simultaneously.
+                          3. Atomic Commit or Rollback: If the simulated evictions are still insufficient to fit the entire G_input, discard the simulation—evicting zero pods. Only commit evictions when \(G_{\text{in}}\)'s placement is 100% guaranteed.
+
+
+                      4. Use MIP for defragmentation ( but offline since MIP takes time)
+                       https://claude.ai/chat/f2b95de9-af51-4a11-b3ba-67f6414cccf8  
+                      - Scale and consistency of the scheduler itself 
 
                   Scheduling at schedule time 
                     - this is hard problem since polling DB is expensive for 10M+ entries at scale https://chatgpt.com/g/g-p-698235e6d2ac8191b248a12be431269a-system/c/69ddafef-ccbc-83e8-a260-89ee1a209d57 
