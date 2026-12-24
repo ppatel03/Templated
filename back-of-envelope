@@ -3323,6 +3323,8 @@ Time to understand scalability, latency aspects
         https://share.google/aimode/w2GzX1FVtwgqamD23
     2. Eval architecture
         https://share.google/aimode/oIQV6dnHxtduhgeXO 
+    3. ML Infra optimization techniques at 1) Control plane via Scheduler, 2) Upper stack application re-design with batching ( example tenant root layer), 3) GPU Kernel Execution — CUDA graphs, Kernel Fusion, FlashAttention,  4) Infra - Tensor parallelism, Moe parallelism, Disaggregation 
+        https://share.google/aimode/vRkFgObIhD3nP9ubv 
 
 
 
