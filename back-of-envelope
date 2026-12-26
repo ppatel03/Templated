@@ -3325,6 +3325,12 @@ Time to understand scalability, latency aspects
         https://share.google/aimode/oIQV6dnHxtduhgeXO 
     3. ML Infra optimization techniques at 1) Control plane via Scheduler, 2) Upper stack application re-design with batching ( example tenant root layer), 3) GPU Kernel Execution — CUDA graphs, Kernel Fusion, FlashAttention,  4) Infra - Tensor parallelism, Moe parallelism, Disaggregation 
         https://share.google/aimode/vRkFgObIhD3nP9ubv 
+    4. Very interesting technique of continous batching
+      https://huggingface.co/blog/continuous_batching 
+    5. ML system design especially serving optimization is interesting even though its 3 years old
+      https://www.yuan-meng.com/posts/ml_infra_interviews/#gpu-serving 
+      - cuCollections
+      - triton kernel : custom Triton kernel to fuse QKV projection, attention, layer norm, and feed-forward into a single op.
 
 
 
