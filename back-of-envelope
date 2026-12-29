@@ -3319,16 +3319,19 @@ Time to understand scalability, latency aspects
           Nice article about Java threads limitation -> Go threads : https://rcoh.me/posts/why-you-can-have-a-million-go-routines-but-only-1000-java-threads/ 
 
   - AI concepts as must know
-    1. Precision, Recall and Gradient Descent 
+    1. Precision, Recall, Gradient Descent  
         https://share.google/aimode/w2GzX1FVtwgqamD23
+    2. Other operations : https://share.google/aimode/j3dDZqMF6msY48M73
+      other operations like ReLu, cudaMemCpy, GEMM, SoftMax & LayerNorm, Quantization/DeQuantization, etc.
+    3. Sigmoid, Relu, Softmax ( good explanation ) - https://share.google/aimode/l2MEO7ttc5768xijs 
     2. Eval architecture
         https://share.google/aimode/oIQV6dnHxtduhgeXO 
     3. ML Infra optimization techniques at 1) Control plane via Scheduler, 2) Upper stack application re-design with batching ( example tenant root layer), 3) GPU Kernel Execution — CUDA graphs, Kernel Fusion, FlashAttention,  4) Infra - Tensor parallelism, Moe parallelism, Disaggregation 
         https://share.google/aimode/vRkFgObIhD3nP9ubv 
-    4. Very interesting technique of continous batching
-      https://huggingface.co/blog/continuous_batching 
-    5. ML system design especially serving optimization is interesting even though its 3 years old
-      https://www.yuan-meng.com/posts/ml_infra_interviews/#gpu-serving 
+    4. Very interesting technique of continous batching (https://huggingface.co/blog/continuous_batching) and async batching (new - https://huggingface.co/blog/continuous_async )
+       
+    5. ML system design especially serving optimization is interesting even though its 3 years old ( taken from https://www.yuan-meng.com/posts/ml_infra_interviews/#gpu-serving )
+      Refer - https://share.google/aimode/bJmc3XvRoxccif9yN 
       - cuCollections
       - triton kernel : custom Triton kernel to fuse QKV projection, attention, layer norm, and feed-forward into a single op.
 
