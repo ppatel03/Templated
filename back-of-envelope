@@ -290,6 +290,7 @@ Time to understand scalability, latency aspects
             - no SQL like CassandraDB :   Write heavy(LSM tree + SS Table with sparse index) + Schema flexibility
             - no SQL like CassandraDB with read heavy :   Write heavy, Read heavy (LSM tree + SS Table with sparse index + bloom filter) + Schema flexibility 
             - Timeseries like InfliuxDB, Prometheus:   Write heavy + Burst Read + TSM tree + Schema flexibility 
+            - Clickhouse: Write heavy, analytics, in built aggregation, High cardinality support, Column based, Supports bitmap encoding paired with dictionary encoding
 
          
           - sharding support
