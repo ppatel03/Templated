@@ -208,9 +208,9 @@ Time to understand scalability, latency aspects
                   
       a.2. Latency 
         - this would help decide whether you really need low latency optimizations like cache, or not. DBs can be as fast as ms today and cache as us today
-        - Remember today mosts have 1 Gbps network and internal datacenter is 25 Gbps ~ 2.5 GBps
+        - Remember today users mosts have 100 MBps network and internal datacenter is 10 GBps with ENA
         - Latency number for 1G Ethernet 
-          - maximum size Ethernet frame (1500 bytes) at 100 Mbps the latency is 120 µs. For comparison, the minimum size frame (64 bytes) at Gigabit speeds has a latency of just 0.5 µs
+          - maximum size Ethernet frame (1500 bytes) at 100 MBps the latency is 120 µs. For comparison, the minimum size frame (64 bytes) at Gigabit speeds has a latency of just 0.5 µs
 
       a.3. Fault tolerant + Durability + Resilency
         - Fault tolerance : tolerate faults which means high standards than just availability ( DR ready : mirroring ) 
